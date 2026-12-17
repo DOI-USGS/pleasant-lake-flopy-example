@@ -7,50 +7,39 @@ on:
     - cron: '0 9 * * 1' # run every Monday at 9 AM UTC (3 am PST)
   push:
   pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 
 jobs:
   build:
-    name: ${{ matrix.python-version }}, ${{ matrix.os }}
+    name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash -l {0}
     strategy:
+      fail-fast: false
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
-        python-version: ['3.10', '3.9']  # ['3.8', '3.x']
 
     steps:
     - name: Checkout source
-      uses: actions/checkout@v2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-
     - name: Fetch all Git tags
       run: git fetch --prune --unshallow --tags
-
-    - name: Cache Miniconda
-      uses: actions/cache@v2.1.0
-      env:
-        # Increase this value to reset cache if environment.yml has changed
-        CACHE_NUMBER: 0
+    - name: Setup Micromamba
+      uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
       with:
-        path: ~/conda_pkgs_dir
-        key: ${{ runner.os }}-${{ matrix.python-version }}-${{
-             matrix.run-type }}-${{ env.CACHE_NUMBER }}-${{
-             hashFiles('environment.yml') }}
-
-    - name: Setup conda environment
-      uses: conda-incubator/setup-miniconda@v2
-      with:
-        auto-update-conda: true
-        activate-environment: flopy_example
         environment-file: environment.yml
-        python-version: ${{ matrix.python-version }}
-        #condarc-file: ci/example-condarc.yml
-        auto-activate-base: false
-        use-only-tar-bz2: true # IMPORTANT: This needs to be set for caching to work properly!
-
+        cache-environment: false
+        cache-downloads: false
+        init-shell: >-
+          bash
     - name: Conda info
-      shell: bash -l {0}
-      run: conda info
+      run: micromamba info
     - name: Add executables to path
       shell: bash
       run: |
@@ -71,13 +60,11 @@ jobs:
         cp -r bin/$d/. "$HOME/.local/bin/"
         echo "$HOME/.local/bin" >> $GITHUB_PATH
         echo $GITHUB_PATH
-    - name: Install Modflow-setup and ipykernel
-      shell: bash -l {0}
+    - name: Install ipykernel
       run: |
         python -m ipykernel install --user --name flopy_example --display-name "flopy_example"
     - name: Conda list
-      shell: bash -l {0}
-      run: conda list
+      run: micromamba list
     #- name: Lint with flake8
     #  run: |
     #    # stop the build if there are Python syntax errors or undefined names
@@ -85,6 +72,5 @@ jobs:
     #    # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
     #    flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Run tests
-      shell: bash -l {0}
       run: |
         pytest -v

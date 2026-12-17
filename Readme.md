@@ -2,14 +2,14 @@ Pleasant Lake worked Flopy example
 -----------------------------------------------
 This repository contains a worked example of the Pleasant Lake problem (Fienen et al., 2022) that demonstrates the use of the [Flopy Python Package](https://github.com/modflowpy/flopy) to assemble a [MODFLOW 6](https://www.usgs.gov/software/modflow-6-usgs-modular-hydrologic-model) groundwater flow model with external array input and advanced boundary conditions.
 
-![Tests](https://github.com/aleaf/2022-gw-tech-spotlight-flopy/workflows/Test/badge.svg)
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/aleaf/pleasant-lake-flopy-example/HEAD?labpath=worked_flopy_example.ipynb)
+![Tests](https://github.com/DOI-USGS/pleasant-lake-flopy-example/actions/workflows/test.yaml/badge.svg)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/DOI-USGS/pleasant-lake-flopy-example/HEAD?labpath=pleasant-lake-flopy-example.ipynb)
 [![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
 
 ## Running the example
 There are two ways to run the example:
 
-1) [online via Binder](https://mybinder.org/v2/gh/aleaf/pleasant-lake-flopy-example/HEAD?labpath=worked_flopy_example.ipynb)
+1) [online via Binder](https://mybinder.org/v2/gh/DOI-USGS/pleasant-lake-flopy-example/HEAD?labpath=pleasant-lake-flopy-example.ipynb)
 2) Locally on your computer, after creating a suitable python environment
 
 ### Running the example locally
@@ -42,9 +42,9 @@ There are two ways to run the example:
 
         jupyter notebook
 
-    A new browser tab should pop up with the Jupyter file browser. Navigate to ``worked_flopy_example.ipynb`` and click on it. For more information on Jupyter Notebooks, refer to the documentation: https://jupyter.org.
+    A new browser tab should pop up with the Jupyter file browser. Navigate to ``pleasant-lake-flopy-example.ipynb`` and click on it. For more information on Jupyter Notebooks, refer to the documentation: https://jupyter.org.
 
-    **Note:** Running the model through Flopy (as in the Notebook) requires specification of the MODFLOW executable. In the example, we assume that a MODFLOW 6 executable named ``"mf6"`` is visible in the system path at the location of this folder (see the ``exe_name`` argument in Notebook cell 5). Executables for MODFLOW 6 for linux, mac and windows are included in the ``bin/`` folder.
+    **Note:** Running the model through Flopy (as in the Notebook) requires a MODFLOW 6 executable. The notebook downloads one into a local ``bin/`` folder (if it isn't already there) using Flopy's [get_modflow](https://flopy.readthedocs.io/en/latest/md/get_modflow.html) utility, which fetches a pinned release of the [MODFLOW-ORG/executables](https://github.com/MODFLOW-ORG/executables) distribution, so an internet connection is needed the first time the notebook is run. The same executable can also be installed from the command line with ``get-modflow --release-id 30.0 --subset mf6 bin``.
 
 ### References
 Fienen, M.N., Haserodt, M.J., Leaf, A.T., Westenbroek, S.M., 2022, Simulation of Regional Groundwater Flow and Groundwater/Lake Interactions in the Central Sands, Wisconsin: U.S. Geological Survey Scientific Investigations Report 2022-5046, http://doi.org/10.3133/sir20225046

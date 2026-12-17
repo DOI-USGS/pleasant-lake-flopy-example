@@ -40,26 +40,6 @@ jobs:
           bash
     - name: Conda info
       run: micromamba info
-    - name: Add executables to path
-      shell: bash
-      run: |
-        if [[ ! -d "$HOME/.local/bin" ]]; then
-            mkdir -p "$HOME/.local/bin";
-        fi
-        # copy modflow bins to local dir to add to PATH later
-        if [ "$RUNNER_OS" == "Windows" ]; then
-            d="win"
-        elif [ "$RUNNER_OS" == "macOS" ]; then
-            d="mac"
-        elif [ "$RUNNER_OS" == "Linux" ]; then
-            d="linux"
-        else
-            d="unexpectedos"
-            exit 1
-        fi
-        cp -r bin/$d/. "$HOME/.local/bin/"
-        echo "$HOME/.local/bin" >> $GITHUB_PATH
-        echo $GITHUB_PATH
     - name: Install ipykernel
       run: |
         python -m ipykernel install --user --name flopy_example --display-name "flopy_example"
@@ -72,5 +52,8 @@ jobs:
     #    # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
     #    flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Run tests
+      env:
+        # authenticates get_modflow's GitHub release download (avoids API rate limits)
+        GITHUB_TOKEN: ${{ github.token }}
       run: |
         pytest -v

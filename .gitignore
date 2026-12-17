@@ -1,0 +1,10 @@
+# MODFLOW executables, downloaded by flopy.utils.get_modflow (see notebook)
+bin/
+
+# model output and notebook-execution artifacts
+mfsim.*
+pleasant.*
+results.pdf
+docs/source/notebooks/
+.ipynb_checkpoints/
+__pycache__/

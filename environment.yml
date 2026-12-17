@@ -1,31 +1,32 @@
+# Dependency versions are pinned to those verified to run the example notebook
+# (pleasant-lake-flopy-example.ipynb) on 2026-12-17.
 name: flopy_example
 channels:
 - conda-forge
-- defaults
 dependencies:
-- python
-- ipython
-- jupyter
-- notebook
-- ipykernel
-- matplotlib
-- numpy
-- pandas
-- scipy
-- xarray
-- geopandas
-- gdal
-- fiona
-- rasterio
-- rasterstats
-- shapely
-- rtree
-- pyproj>=2.2
-- pyshp
-- netcdf4
-- pytest
-- pip
+- python=3.13.18
+- ipython=9.19.1
+- jupyter=1.1.1
+- notebook=7.7.0
+- ipykernel=7.4.0
+- matplotlib=3.11.2
+- numpy=2.5.5
+- pandas=3.1.2
+- scipy=1.18.1
+- xarray=2026.12.0
+- geopandas=1.2.1
+- gdal=3.13.4
+- fiona=1.10.1
+- rasterio=1.5.2
+- rasterstats=0.23.0
+- shapely=2.2.0
+- rtree=1.4.1
+- pyproj=3.8.0
+- pyshp=3.2.0
+- netcdf4=1.7.5
+- pytest=9.2.0
+- pip=26.3.1
 - pip:
-  - gis-utils
-  - flopy
-  - sfrmaker
+  - gis-utils==0.3.7
+  - flopy==3.12.0
+  - sfrmaker==0.14.0
